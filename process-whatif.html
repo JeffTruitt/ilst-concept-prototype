@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILST concepts: Processing a project - What-ifs when a project is re-run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.steps4 .s{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13px;line-height:18px;color:var(--muted)}
+.steps4 .s b{display:block;color:var(--navy);font-size:14px;margin-bottom:2px}
+.steps4 .s .n{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--soft)}
+.steps4 .s.focus{border:2px solid var(--navy);background:#f3f7fb}
+.steps4 .s.focus .n{color:#2d6aa3}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cards3 .c{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:13.5px;line-height:20px;color:var(--muted)}
+.cards3 .c b{display:block;color:var(--navy);margin-bottom:4px;font-size:14px}
+.qlist{background:#fff;border:1px solid var(--line);border-radius:8px;margin:0;padding:0;list-style:none;counter-reset:q}
+.qlist li{counter-increment:q;padding:14px 20px 14px 52px;border-bottom:1px solid #eceef1;position:relative;font-size:13.5px;line-height:20px;color:var(--muted)}
+.qlist li:last-child{border-bottom:0}
+.qlist li:before{content:counter(q);position:absolute;left:18px;top:14px;width:22px;height:22px;border-radius:50%;background:#e8f1fa;color:#1d4f80;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.qlist li b{color:var(--navy)}
+.qlist li .lean{display:block;margin-top:4px;font-size:12.5px;color:#1f4f75}
+.ctxbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+.ctxbar .lbl{font-size:13px;font-weight:600;color:var(--navy)}
+.seg{display:inline-flex}
+.seg button{padding:7px 14px;min-height:38px;font-size:13px;background:#fff;border:1px solid #c3ccd6;color:var(--navy);margin-left:-1px}
+.seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.seg button:last-child{border-radius:0 6px 6px 0}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.cwrap{display:flex;gap:18px;align-items:flex-start}
+.cwrap .fscroll{flex:1 1 0;min-width:0}
+.ccol{flex:none;width:250px;display:flex;flex-direction:column;gap:14px;padding-top:70px}
+.ccol .cn{background:#fff8e8;border:1px solid #7a4b00;border-radius:6px;padding:9px 12px;font-size:12px;line-height:16px;color:#4a3000}
+.ccol .cn b{display:block}
+.ptabs2{display:flex;gap:22px;padding:0 24px;border-bottom:1px solid #eceef1;margin-top:14px}
+.ptabs2 button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0 8px;min-height:38px;font-size:12px;color:var(--soft)}
+.ptabs2 button.on{border-bottom-color:var(--navy);color:var(--navy);font-weight:700}
+.lnk{color:#1f4f75;font-weight:600;text-decoration:none;background:none;border:0;padding:0;font-size:11px;cursor:pointer}
+.lnk:hover{text-decoration:underline}
+.pill.warn{background:#fdf0d5;color:#7a4b00}
+.pill.lock{background:#eef0f3;color:#3a4a60}
+.dtab{font-variant-numeric:tabular-nums}
+.gc.l{align-items:flex-start}
+.gc.n{align-items:flex-end}
+.ghint{font-size:11px;color:#4a5a70;padding:0 14px 8px}
+.chkrow{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted);padding-top:18px}
+@media (max-width:1100px){.cwrap{flex-direction:column}.ccol{width:auto;padding-top:0}.steps4,.cards3{grid-template-columns:1fr}}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 24px}
+.vgrid label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:var(--navy)}
+.vgrid .sel{font-size:12px;min-height:38px}
+.vgrid .help{font-size:11px;font-weight:400;color:#4a5a70}
+.warnbox{margin:0 24px 14px;padding:10px 14px;border:1px solid #7a4b00;background:#fff8e8;border-radius:6px;font-size:12px;line-height:17px;color:#4a3000}
+.okbox{margin:0 24px 14px;padding:10px 14px;border:1px solid #1f6b3a;background:#eef8f1;border-radius:6px;font-size:12px;line-height:17px;color:#14502a}
+.pill.prod{background:#dff3e6;color:#14502a}
+.pill.sup{background:#eef0f3;color:#3a4a60}
+table.mx{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:13px}
+table.mx th,table.mx td{text-align:left;padding:10px 14px;border-bottom:1px solid #eceef1;vertical-align:top;color:var(--muted);line-height:18px}
+table.mx th{color:var(--navy);font-size:12px;background:#f6f8fa}
+table.mx td b{color:var(--navy)}
+.runrow{display:flex;justify-content:flex-end;gap:10px;padding:0 24px 18px}
+.runrow .btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pill.stale{background:#fdf0d5;color:#7a4b00}
+.pill.cur{background:#dff3e6;color:#14502a}
+.radios{padding:4px 24px 14px;display:flex;flex-direction:column;gap:8px}
+.radios label{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:17px;color:var(--navy)}
+.radios .help{display:block;font-weight:400;color:#4a5a70}
+.wl{padding:0 24px 8px}
+.wl .r{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #eceef1;font-size:12px;color:var(--navy)}
+.wl .r:last-child{border-bottom:0}
+.wl .r .m{margin-left:auto;font-size:11px;color:#4a5a70}
+</style>
+</head>
+<body data-page="proc-whatif">
+<nav class="pnav" id="pnav" aria-label="Prototype pages"></nav>
+<main>
+  <h1>Processing a project: What-ifs when a project is re-run</h1>
+  <p class="sub">What-ifs are built on a finished run. If the project is re-run, for example because the data was wrong and has been uploaded again, the what-ifs no longer sit on the same numbers. This page is about what should happen to them.</p>
+
+  <h2>The problem</h2>
+  <div class="cards3">
+    <div class="c"><b>What-ifs depend on the run</b>A what-if changes assumptions on top of a project's results. The one thing that can differ after a re-run is the data underneath.</div>
+    <div class="c"><b>A re-run goes back to the start</b>Fixing the data and re-running repeats the process from the beginning. The what-ifs built earlier were calculated on the old data.</div>
+    <div class="c"><b>Three ways to handle it</b>Delete them, keep them but mark them out of date, or re-run them together with the project.</div>
+  </div>
+
+  <h2>Options</h2>
+  <table class="mx">
+    <tr><th>Option</th><th>What happens</th><th>For</th><th>Against</th></tr>
+    <tr><td><b>A. Delete</b></td><td>Re-running the project removes its what-ifs.</td><td>Nothing stale is left behind.</td><td>Work is lost, including the definitions people built. Hard to undo.</td></tr>
+    <tr><td><b>B. Keep and mark out of date</b></td><td>What-ifs stay on the original run, labelled "Out of date", and are hidden from the default view.</td><td>Nothing lost. The old numbers stay traceable.</td><td>Users must re-run each one by hand. Stale what-ifs can be mistaken for current ones.</td></tr>
+    <tr><td><b>C. Re-run together</b></td><td>The re-run also re-runs the what-ifs on the new run.</td><td>Everything is current when the run finishes.</td><td>Longer run. A what-if may no longer work on the new data.</td></tr>
+  </table>
+  <p class="h2sub" style="margin-top:8px">Concept: never delete. At the start of a re-run the user chooses between B and C for each what-if. The original run keeps its what-ifs and results in either case.</p>
+
+  <h2>Questions to settle</h2>
+  <ol class="qlist">
+    <li><b>Should a re-run ever delete what-ifs?</b><span class="lean">Concept: no. Deleting is a separate, deliberate action on each what-if.</span></li>
+    <li><b>Should out-of-date what-ifs be hidden?</b><span class="lean">Concept: hidden from the default list, one filter away, labelled "Out of date: based on run 2026-09-30".</span></li>
+    <li><b>Should what-ifs re-run with the project automatically?</b><span class="lean">Concept: the user chooses at re-run, with all what-ifs selected by default.</span></li>
+    <li><b>What if a what-if cannot run on the new data?</b> For example, an account it changes is no longer in the data.<span class="lean">Concept: that what-if is marked "Could not re-run" with the reason, and stays on the original run.</span></li>
+    <li><b>Can an out-of-date what-if be compared with the new run?</b><span class="lean">Concept: no. The Compare tab offers only what-ifs on the same run, and a warning shows if they differ.</span></li>
+    <li><b>Is re-uploading data a re-run of the same project?</b> Or should it be a new data set version that the project can be moved to?<span class="lean">Open: ties back to the data set concept.</span></li>
+    <li><b>Run time.</b> A project with many what-ifs will take longer.<span class="lean">Open: run in the background and notify, or cap the number re-run at once?</span></li>
+    <li><b>Does the re-run apply when only chart of accounts or assumption versions change?</b><span class="lean">Open: the same choice probably applies, since results move.</span></li>
+  </ol>
+
+  <h2>The concept</h2>
+  <p class="h2sub">The re-run setup now lists the project's what-ifs, and the What-ifs tab shows the outcome. Change the choice to see both update.</p>
+  <div class="ctxbar">
+    <span class="lbl" id="ctxl">When re-running, the what-ifs</span>
+    <div class="seg" role="group" aria-labelledby="ctxl" id="ctxseg">
+      <button type="button" data-c="rerun" class="on" aria-pressed="true">Re-run with the project</button>
+      <button type="button" data-c="keep" aria-pressed="false">Stay on the original run</button>
+    </div>
+  </div>
+
+  <h3 style="margin:18px 0 6px;font-size:15px;color:var(--navy)">Screen 1: Re-run setup</h3>
+  <div class="cwrap"><div class="fscroll"><div id="s1"></div></div><div class="ccol" id="c1"></div></div>
+
+  <h3 style="margin:26px 0 6px;font-size:15px;color:var(--navy)">Screen 2: What-ifs tab after the re-run</h3>
+  <div class="ctxbar" style="margin-top:0"><label style="font-size:12px;color:var(--navy)"><input type="checkbox" id="showold"> Show out-of-date what-ifs</label></div>
+  <div class="cwrap"><div class="fscroll"><div id="s2"></div></div><div class="ccol" id="c2"></div></div>
+
+  <h2>Rules in this concept</h2>
+  <div class="note rules">
+    <ul>
+      <li>A re-run never deletes what-ifs, and never changes the original run or its what-ifs.</li>
+      <li>Each what-if belongs to the run it was calculated on, and says so.</li>
+      <li>What-ifs that are not re-run are labelled out of date and hidden by default, with a filter to show them.</li>
+      <li>A what-if that cannot run on new data is reported with the reason, not dropped.</li>
+    </ul>
+  </div>
+</main>
+<script src="nav.js"></script>
+<script>
+(function () {
+  var W = [
+    { n: 'Deposit outflow +10%', fail: false },
+    { n: 'Securities haircut +5 pts', fail: false },
+    { n: 'Brokered deposits run-off', fail: true, why: 'Account DEP_BRK has no balance in the new data' },
+    { n: 'Combined stress', fail: false }
+  ];
+  var st = { c: 'rerun', old: false };
+  var aside = function () {
+    var it = function (l, on) { return '<div class="it' + (on ? ' act' : '') + '"><i></i>' + l + '</div>'; };
+    return '<div class="aside"><div class="logo"><svg width="46" height="28" viewBox="0 0 46 28" role="img" aria-label="Empyrean Solutions"><path d="M2 26V14M8 26V8M14 26V3M20 26V10M26 26V5M32 26V12M38 26V9M44 26V16" stroke="#fff" stroke-width="3.2" fill="none"></path></svg></div><div class="org">ILST</div>' +
+      '<div class="it"><i></i>Workspace</div><div class="asub">' + it('Projects', 1) + it('Data sets') + it('Market data') + '</div>' +
+      '<div class="it"><i></i>Assumption Library</div><div class="it"><i></i>Governance</div><div class="user"><span class="av">EC</span>Eoin Cronin</div></div>';
+  };
+  var P = 'Q3 2026 Quarterly ILST';
+  function s1() {
+    var rows = W.map(function (w, i) {
+      return '<div class="r"><input type="checkbox" aria-label="Re-run ' + w.n + '"' + (st.c === 'rerun' ? ' checked' : '') + (st.c === 'keep' ? '' : '') + '> ' + w.n + '<span class="m">' + (st.c === 'rerun' ? 'Re-run on the new run' : 'Stays on the original run') + '</span></div>';
+    }).join('');
+    return '<div class="aframe" style="min-height:0">' + aside() + '<div class="amain"><div class="crumb">Projects / <b>' + P + ' - Run</b></div>' +
+      '<div class="ahead"><div><h1>Project | ' + P + ' (re-run)</h1><div class="d">Step 3 of 4: Run the calculations and the causal forecaster.</div></div></div>' +
+      '<div class="card" style="margin-top:14px"><div class="okbox" style="margin-top:14px"><b>Data set changed.</b> This re-run uses the data set re-uploaded on 2026-10-04. Results will differ from the original run.</div>' +
+      '<div style="padding:0 24px 6px;font-size:12px;font-weight:700;color:var(--navy)">What-ifs on this project (' + W.length + ')</div>' +
+      '<div class="radios" role="radiogroup" aria-label="What-ifs"><label><input type="radio" name="wc" value="rerun"' + (st.c === 'rerun' ? ' checked' : '') + '><span>Re-run the what-ifs with the project<span class="help">They are calculated again on the new run. If one cannot run, it is reported with the reason.</span></span></label>' +
+      '<label><input type="radio" name="wc" value="keep"' + (st.c === 'keep' ? ' checked' : '') + '><span>Leave them on the original run<span class="help">They are kept, marked out of date and hidden from the default view. You can re-run them later one at a time.</span></span></label></div>' +
+      '<div class="wl">' + rows + '</div>' +
+      '<div class="runrow" style="padding-top:12px"><button type="button" class="btn">Cancel</button><button type="button" class="btn pri">Start re-run</button></div></div></div></div>';
+  }
+  function s2() {
+    var items = [];
+    var cur = st.c === 'rerun';
+    W.forEach(function (w) {
+      if (cur && !w.fail) items.push({ n: w.n, s: 'cur', t: 'Current', b: 'Run 2026-10-04 (re-run)' });
+      else if (cur && w.fail) items.push({ n: w.n, s: 'stale', t: 'Could not re-run', b: 'Original run 2026-09-30', note: w.why });
+      else items.push({ n: w.n, s: 'stale', t: 'Out of date', b: 'Original run 2026-09-30', note: 'Based on the earlier data set' });
+    });
+    var vis = items.filter(function (x) { return st.old || x.s === 'cur'; });
+    var hidden = items.length - vis.length;
+    var rows = vis.map(function (x) {
+      return '<div class="grow" role="row" style="grid-template-columns:minmax(0,1.4fr) 130px 190px minmax(0,1.6fr)"><div class="gc l" role="cell"><b>' + x.n + '</b></div><div class="gc l" role="cell"><span class="pill ' + x.s + '">' + x.t + '</span></div><div class="gc l" role="cell">' + x.b + '</div><div class="gc l" role="cell">' + (x.note || '') + '</div></div>';
+    }).join('') || '<div class="empty" style="padding:18px 12px;font-size:11px;color:#3a4a60">No current what-ifs. ' + hidden + ' out-of-date what-ifs are hidden.</div>';
+    return '<div class="aframe" style="min-height:0">' + aside() + '<div class="amain"><div class="crumb">Projects / <b>' + P + ' - What-ifs</b></div>' +
+      '<div class="ahead"><div><h1>Project | ' + P + '</h1><div class="d">Latest run 2026-10-04 (re-run of 2026-09-30)</div></div></div>' +
+      '<div class="card" style="margin-top:14px"><div class="ghint" style="padding:12px 24px 6px">' + (hidden && !st.old ? hidden + ' out-of-date what-if' + (hidden > 1 ? 's' : '') + ' hidden. Use "Show out-of-date what-ifs" to see ' + (hidden > 1 ? 'them' : 'it') + '.' : 'Showing all ' + vis.length + ' what-ifs.') + '</div>' +
+      '<div class="gwrap"><div class="grid" role="table" style="min-width:760px"><div class="grow head" role="row" style="grid-template-columns:minmax(0,1.4fr) 130px 190px minmax(0,1.6fr)"><div class="gc l" role="columnheader">What-if</div><div class="gc l" role="columnheader">Status</div><div class="gc l" role="columnheader">Based on</div><div class="gc l" role="columnheader">Note</div></div>' + rows + '</div></div></div></div></div>';
+  }
+  function c1() { return st.c === 'rerun' ? '<div class="cn"><b>Everything current at the end.</b>The what-ifs are re-run with the project, so nothing stale remains.</div><div class="cn"><b>Open: run time.</b>Many what-ifs make the re-run longer.</div>' : '<div class="cn"><b>Nothing is deleted.</b>The what-ifs stay on the original run and can be re-run later one at a time.</div><div class="cn"><b>Risk.</b>Users may have to remember which what-ifs are stale. The label and the hidden default address that.</div>'; }
+  function c2() { return '<div class="cn"><b>Each what-if names its run.</b>"Based on" tells the user which data the numbers came from.</div><div class="cn"><b>Failures are visible.</b>A what-if that cannot run on the new data is listed with the reason.</div>'; }
+  function render() {
+    document.getElementById('s1').innerHTML = s1(); document.getElementById('s2').innerHTML = s2();
+    document.getElementById('c1').innerHTML = c1(); document.getElementById('c2').innerHTML = c2();
+    document.querySelectorAll('#ctxseg button').forEach(function (b) { var on = b.getAttribute('data-c') === st.c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    document.querySelectorAll('input[name=wc]').forEach(function (r) { r.onchange = function () { st.c = r.value; render(); }; });
+    document.getElementById('showold').checked = st.old;
+  }
+  document.querySelectorAll('#ctxseg button').forEach(function (b) { b.onclick = function () { st.c = b.getAttribute('data-c'); render(); }; });
+  document.getElementById('showold').onchange = function () { st.old = this.checked; render(); };
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILST concepts: Processing a project - Data set viewing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.steps4 .s{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13px;line-height:18px;color:var(--muted)}
+.steps4 .s b{display:block;color:var(--navy);font-size:14px;margin-bottom:2px}
+.steps4 .s .n{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--soft)}
+.steps4 .s.focus{border:2px solid var(--navy);background:#f3f7fb}
+.steps4 .s.focus .n{color:#2d6aa3}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cards3 .c{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:13.5px;line-height:20px;color:var(--muted)}
+.cards3 .c b{display:block;color:var(--navy);margin-bottom:4px;font-size:14px}
+.qlist{background:#fff;border:1px solid var(--line);border-radius:8px;margin:0;padding:0;list-style:none;counter-reset:q}
+.qlist li{counter-increment:q;padding:14px 20px 14px 52px;border-bottom:1px solid #eceef1;position:relative;font-size:13.5px;line-height:20px;color:var(--muted)}
+.qlist li:last-child{border-bottom:0}
+.qlist li:before{content:counter(q);position:absolute;left:18px;top:14px;width:22px;height:22px;border-radius:50%;background:#e8f1fa;color:#1d4f80;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.qlist li b{color:var(--navy)}
+.qlist li .lean{display:block;margin-top:4px;font-size:12.5px;color:#1f4f75}
+.ctxbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+.ctxbar .lbl{font-size:13px;font-weight:600;color:var(--navy)}
+.seg{display:inline-flex}
+.seg button{padding:7px 14px;min-height:38px;font-size:13px;background:#fff;border:1px solid #c3ccd6;color:var(--navy);margin-left:-1px}
+.seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.seg button:last-child{border-radius:0 6px 6px 0}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.cwrap{display:flex;gap:18px;align-items:flex-start}
+.cwrap .fscroll{flex:1 1 0;min-width:0}
+.ccol{flex:none;width:250px;display:flex;flex-direction:column;gap:14px;padding-top:70px}
+.ccol .cn{background:#fff8e8;border:1px solid #7a4b00;border-radius:6px;padding:9px 12px;font-size:12px;line-height:16px;color:#4a3000}
+.ccol .cn b{display:block}
+.ptabs2{display:flex;gap:22px;padding:0 24px;border-bottom:1px solid #eceef1;margin-top:14px}
+.ptabs2 button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0 8px;min-height:38px;font-size:12px;color:var(--soft)}
+.ptabs2 button.on{border-bottom-color:var(--navy);color:var(--navy);font-weight:700}
+.lnk{color:#1f4f75;font-weight:600;text-decoration:none;background:none;border:0;padding:0;font-size:11px;cursor:pointer}
+.lnk:hover{text-decoration:underline}
+.pill.warn{background:#fdf0d5;color:#7a4b00}
+.pill.lock{background:#eef0f3;color:#3a4a60}
+.dtab{font-variant-numeric:tabular-nums}
+.gc.l{align-items:flex-start}
+.gc.n{align-items:flex-end}
+.ghint{font-size:11px;color:#4a5a70;padding:0 14px 8px}
+.chkrow{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted);padding-top:18px}
+@media (max-width:1100px){.cwrap{flex-direction:column}.ccol{width:auto;padding-top:0}.steps4,.cards3{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="proc-data">
+<nav class="pnav" id="pnav" aria-label="Prototype pages"></nav>
+<main>
+  <h1>Processing a project: Data set viewing</h1>
+  <p class="sub">A project moves through four steps. This concept is about step 3, where the calculations and the causal forecaster run. Before talking about the run itself, we start with one question underneath it: how does a user see the data the run works on?</p>
+
+  <h2>The process</h2>
+  <p class="h2sub">Step 3 is the focus of this concept. Data set viewing is the first piece, because every later question about a result starts with "what data was this run on?"</p>
+  <div class="steps4">
+    <div class="s"><span class="n">STEP 1</span><b>Data</b>Load the data set and review warnings.</div>
+    <div class="s"><span class="n">STEP 2</span><b>Inputs</b>Enter the amounts the run needs on top of the data.</div>
+    <div class="s focus"><span class="n">STEP 3 &middot; THIS CONCEPT</span><b>Process</b>Run the calculations and the causal forecaster.</div>
+    <div class="s"><span class="n">STEP 4</span><b>Results</b>Review results, charts and exports.</div>
+  </div>
+
+  <h2>The problem today</h2>
+  <p class="h2sub">What we know about how a user can look at data right now.</p>
+  <div class="cards3">
+    <div class="c"><b>The data is not in the application</b>The data sets live in Snowflake. Nothing in ILST shows a user what a loaded data set actually looks like.</div>
+    <div class="c"><b>The only look is inside a project</b>On step 1 of a project there is a data explorer (built in Sigma). To see data, a user has to create a project and go to that step.</div>
+    <div class="c"><b>Later steps leave it unclear</b>Once a project has moved past step 1, it is not clear that a user can go back and see the data the run used. Questions about a result send them to Snowflake.</div>
+  </div>
+
+  <h2>Questions to settle</h2>
+  <p class="h2sub">The concept below is one answer to these. Challenge any of it.</p>
+  <ol class="qlist">
+    <li><b>Where does a user find out which data sets are loaded?</b> Today there is no list outside a project.<span class="lean">Concept: a Data sets page in the Workspace, independent of any project.</span></li>
+    <li><b>Can a user always see the exact data a project ran on, even after step 1 is done?</b><span class="lean">Concept: yes. The Data tab stays open on every step and is locked to the data set the project uses.</span></li>
+    <li><b>Should a user need a project to look at data at all?</b> Someone checking a morning load, or a data set with warnings, may not want to create a project first.<span class="lean">Concept: no. Open any data set from the Data sets page.</span></li>
+    <li><b>How deep should viewing go?</b> A summary by product group, or every record with its entity, account and balance?<span class="lean">Concept: record level, filterable, read only.</span></li>
+    <li><b>Should excluded and unmapped records be visible?</b> A run drops records it cannot map, and a result can look wrong because of them.<span class="lean">Concept: yes, on their own tab, with the reason.</span></li>
+    <li><b>Export and access.</b> Can a user download what they see, and does everyone who can open a project see all its data?<span class="lean">Open: needs a decision from the business.</span></li>
+  </ol>
+
+  <h2>The concept</h2>
+  <p class="h2sub">Two screens. The Data sets page lists what is loaded. The data set viewer shows the records. The viewer is reached from the Data sets page, or from the Data tab of a project at any step.</p>
+
+  <div class="ctxbar">
+    <span class="lbl" id="ctxl">Open the viewer from</span>
+    <div class="seg" role="group" aria-labelledby="ctxl" id="ctxseg">
+      <button type="button" data-c="library" class="on" aria-pressed="true">Data sets page</button>
+      <button type="button" data-c="step1" aria-pressed="false">Project, step 1</button>
+      <button type="button" data-c="step4" aria-pressed="false">Project, after the run (step 4)</button>
+    </div>
+  </div>
+
+  <h3 style="margin:18px 0 6px;font-size:15px;color:var(--navy)">Screen 1: Data sets</h3>
+  <div class="cwrap">
+    <div class="fscroll"><div id="s1"></div></div>
+    <div class="ccol">
+      <div class="cn"><b>What is loaded, at a glance.</b>One row per data set: when it was loaded, how many records, and what was left out.</div>
+      <div class="cn"><b>Who is using it.</b>A data set shows the projects that run on it, or that none do yet.</div>
+    </div>
+  </div>
+
+  <h3 style="margin:26px 0 6px;font-size:15px;color:var(--navy)">Screen 2: Data set viewer</h3>
+  <div class="cwrap">
+    <div class="fscroll"><div id="s2"></div></div>
+    <div class="ccol" id="s2c"></div>
+  </div>
+
+  <h2>Rules in this concept</h2>
+  <div class="note rules">
+    <ul>
+      <li>A data set is viewed, never edited. The viewer is read only everywhere.</li>
+      <li>A project is locked to one data set. Its Data tab always shows that data set, on every step, before and after the run.</li>
+      <li>Excluded and unmapped records are listed with the reason, so a result can be traced back to them.</li>
+      <li>The Data sets page needs no project. It answers "what is loaded?" before anyone creates one.</li>
+    </ul>
+  </div>
+</main>
+<script src="nav.js"></script>
+<script>
+(function () {
+  var DS = [
+    { asof: '2026-10-02', loaded: '2026-10-03 06:01', snap: 'Daily snapshot', rec: 34, exc: 0, used: [] },
+    { asof: '2026-10-01', loaded: '2026-10-02 06:01', snap: 'Daily snapshot', rec: 34, exc: 0, used: ['Daily ILST'] },
+    { asof: '2026-09-30', loaded: '2026-10-01 06:01', snap: 'Q3 2026 snapshot', rec: 34, exc: 1, used: ['Q3 2026 Quarterly ILST', 'Daily ILST'] },
+    { asof: '2026-09-29', loaded: '2026-09-30 06:01', snap: 'Daily snapshot', rec: 34, exc: 0, used: ['Daily ILST'] },
+    { asof: '2026-09-28', loaded: '2026-09-29 06:01', snap: 'Daily snapshot', rec: 34, exc: 0, used: ['Daily ILST'] },
+    { asof: '2026-09-25', loaded: '2026-09-28 06:01', snap: 'Daily snapshot', rec: 34, exc: 0, used: ['Daily ILST'] },
+    { asof: '2026-09-24', loaded: '2026-09-25 06:01', snap: 'Daily snapshot', rec: 33, exc: 2, used: [] },
+    { asof: '2026-09-23', loaded: '2026-09-24 06:01', snap: 'Daily snapshot', rec: 34, exc: 0, used: [] }
+  ];
+  var PROJ = { name: 'Q3 2026 Quarterly ILST', ds: 2 };
+  var POS = [
+    ['CASH_FED', 'Fed balance', 'Cash and reserves', 'Bank A', '1,840.2', 'Overnight', '5.25%'],
+    ['CASH_THIRD_PARTY', 'Third-party cash', 'Cash and reserves', 'Bank A', '312.6', 'Overnight', '4.90%'],
+    ['DEP_RET_UNINS', 'Retail deposits, uninsured', 'Non-maturity deposits', 'Bank A', '6,120.4', 'No maturity', '2.10%'],
+    ['DEP_RET_INS', 'Retail deposits, insured', 'Non-maturity deposits', 'Bank A', '9,480.7', 'No maturity', '1.60%'],
+    ['DEP_COM_UNINS', 'Commercial deposits, uninsured', 'Non-maturity deposits', 'Bank A', '4,205.3', 'No maturity', '2.85%'],
+    ['DEP_BRK', 'Brokered deposits', 'Non-maturity deposits', 'Bank B', '1,150.0', '30-90 days', '4.40%'],
+    ['SEC_UST', 'US Treasuries', 'Securities', 'Bank A', '2,310.9', '1-5 years', '4.10%'],
+    ['SEC_AGY', 'Agency securities', 'Securities', 'Bank A', '1,044.5', '1-5 years', '4.35%'],
+    ['SEC_MBS', 'Mortgage-backed securities', 'Securities', 'Bank B', '1,720.8', '5+ years', '4.80%'],
+    ['SEC_MUNI', 'Municipal securities', 'Securities', 'Bank B', '466.1', '5+ years', '3.95%']
+  ];
+  var CF = [
+    ['Known future flows', 'Bank A', 'Loan repayment due', '2026-10-05', '150.0'],
+    ['Known future flows', 'Bank B', 'Repo line matures', '2026-10-12', '-200.0'],
+    ['Known future flows', 'Holdco', 'Dividend to parent', '2026-10-31', '-50.0']
+  ];
+  var MK = [
+    ['UST 10Y', 'Rate', '2026-09-30', '4.12%'], ['SOFR overnight', 'Rate', '2026-09-30', '5.25%'], ['Agency MBS 30Y', 'Spread', '2026-09-30', '118 bp']
+  ];
+  var EXC = [['UNMAPPED_REPO_77', 'Repo line, new counterparty', 'Bank B', '88.4', 'No chart of accounts leaf for this account']];
+  var st = { ctx: 'library', ds: 2, tab: 'pos', grp: 'All', exc: false };
+
+  var aside = function (act) {
+    var it = function (l, on) { return '<div class="it' + (on ? ' act' : '') + '"><i></i>' + l + '</div>'; };
+    return '<div class="aside"><div class="logo"><svg width="46" height="28" viewBox="0 0 46 28" role="img" aria-label="Empyrean Solutions"><path d="M2 26V14M8 26V8M14 26V3M20 26V10M26 26V5M32 26V12M38 26V9M44 26V16" stroke="#fff" stroke-width="3.2" fill="none"></path></svg><span style="width:12px;height:12px;border:1.5px solid #c3ccd6;border-radius:50%;display:inline-block"></span></div><div class="org">ILST</div>' +
+      '<div class="it"><i></i>Workspace</div><div class="asub">' + it('Projects', act === 'proj') + it('Data sets', act === 'ds') + it('Market data') + '</div>' +
+      '<div class="it"><i></i>Assumption Library</div><div class="it"><i></i>Governance</div>' +
+      '<div class="user"><span class="av">EC</span>Eoin Cronin</div></div>';
+  };
+  var esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+
+  function list() {
+    var rows = DS.map(function (d, i) {
+      var used = d.used.length ? d.used.map(esc).join(', ') : '<span class="pill warn">No project yet</span>';
+      return '<div class="grow" role="row" style="grid-template-columns:96px 130px minmax(0,1fr) 70px 110px minmax(0,1.4fr) 90px">' +
+        '<div class="gc l" role="cell"><b>' + d.asof + '</b></div><div class="gc l" role="cell">' + d.loaded + '</div><div class="gc l" role="cell">' + d.snap + '</div>' +
+        '<div class="gc n" role="cell">' + d.rec + '</div><div class="gc l" role="cell">' + (d.exc ? '<span class="pill warn">' + d.exc + ' excluded</span>' : 'None') + '</div>' +
+        '<div class="gc l" role="cell">' + used + '</div><div class="gc l" role="cell"><button type="button" class="lnk" data-view="' + i + '">View data &rsaquo;</button></div></div>';
+    }).join('');
+    return '<div class="aframe" style="min-height:0">' + aside('ds') + '<div class="amain"><div class="crumb">Workspace / <b>Data sets</b></div>' +
+      '<div class="ahead"><div><h1>Data Library | Data Sets</h1><div class="d">Every data set loaded into ILST, and which projects run on it.</div></div></div>' +
+      '<div class="card"><div class="filters"><label class="fld">Search<input class="sel" type="text" placeholder="As-of date or snapshot" style="min-width:220px;font-size:11px"></label>' +
+      '<label class="fld">Usage<select class="sel" style="min-width:180px;font-size:11px"><option>All data sets</option><option>Without a project</option></select></label></div>' +
+      '<div class="gwrap"><div class="grid" role="table" aria-label="Data sets" style="min-width:760px"><div class="grow head" role="row" style="grid-template-columns:96px 130px minmax(0,1fr) 70px 110px minmax(0,1.4fr) 90px">' +
+      '<div class="gc l" role="columnheader">As-of</div><div class="gc l" role="columnheader">Loaded</div><div class="gc l" role="columnheader">Snapshot</div><div class="gc n" role="columnheader">Records</div><div class="gc l" role="columnheader">Excluded</div><div class="gc l" role="columnheader">Used by</div><div class="gc l" role="columnheader"></div></div>' + rows + '</div></div></div></div></div>';
+  }
+
+  function viewer() {
+    var d = DS[st.ctx === 'library' ? st.ds : PROJ.ds];
+    var proj = st.ctx !== 'library';
+    var tabs = [['pos', 'Positions'], ['cf', 'Cash flows'], ['mk', 'Market data'], ['exc', 'Excluded records' + (d.exc ? ' (' + d.exc + ')' : '')]];
+    var tabHtml = tabs.map(function (t) { return '<button type="button" role="tab" class="' + (st.tab === t[0] ? 'on' : '') + '" aria-selected="' + (st.tab === t[0]) + '" data-tab="' + t[0] + '">' + t[1] + '</button>'; }).join('');
+    var rows = '', head = '', cols = '', note = '';
+    if (st.tab === 'pos') {
+      var P = POS.filter(function (r) { return st.grp === 'All' || r[2] === st.grp; });
+      cols = '170px minmax(0,1.4fr) minmax(0,1.2fr) 80px 90px 100px 70px';
+      head = ['Account', 'Name', 'Product group', 'Entity', 'Balance $M', 'Maturity', 'Rate'];
+      rows = P.map(function (r) { return '<div class="grow" role="row" style="grid-template-columns:' + cols + '">' + r.map(function (c, i) { return '<div class="gc ' + (i === 4 || i === 6 ? 'n' : 'l') + '" role="cell">' + esc(c) + '</div>'; }).join('') + '</div>'; }).join('');
+      note = 'Showing ' + P.length + ' of ' + (d.rec - d.exc > 10 ? 10 : d.rec) + ' sample records. The full data set has ' + d.rec + ' records.';
+    } else if (st.tab === 'cf') {
+      cols = 'minmax(0,1fr) 90px minmax(0,1.4fr) 100px 90px';
+      head = ['Type', 'Entity', 'Description', 'Date', '$M'];
+      rows = CF.map(function (r) { return '<div class="grow" role="row" style="grid-template-columns:' + cols + '">' + r.map(function (c, i) { return '<div class="gc ' + (i === 4 ? 'n' : 'l') + '" role="cell">' + esc(c) + '</div>'; }).join('') + '</div>'; }).join('');
+      note = 'Showing ' + CF.length + ' sample records.';
+    } else if (st.tab === 'mk') {
+      cols = 'minmax(0,1.4fr) 100px 110px 100px';
+      head = ['Series', 'Kind', 'As-of', 'Value'];
+      rows = MK.map(function (r) { return '<div class="grow" role="row" style="grid-template-columns:' + cols + '">' + r.map(function (c, i) { return '<div class="gc ' + (i === 3 ? 'n' : 'l') + '" role="cell">' + esc(c) + '</div>'; }).join('') + '</div>'; }).join('');
+      note = 'Market data as loaded with this data set.';
+    } else {
+      cols = '170px minmax(0,1.2fr) 80px 90px minmax(0,2fr)';
+      head = ['Account', 'Name', 'Entity', 'Balance $M', 'Reason left out'];
+      var E = d.exc ? EXC : [];
+      rows = E.length ? E.map(function (r) { return '<div class="grow" role="row" style="grid-template-columns:' + cols + '">' + r.map(function (c, i) { return '<div class="gc ' + (i === 3 ? 'n' : 'l') + '" role="cell">' + esc(c) + '</div>'; }).join('') + '</div>'; }).join('') : '<div class="empty" style="padding:18px 12px;font-size:11px;color:#3a4a60">Nothing was left out of this data set.</div>';
+      note = d.exc ? 'These records are not part of any run on this data set.' : '';
+    }
+    var hdrRow = Array.isArray(head) ? '<div class="grow head" role="row" style="grid-template-columns:' + cols + '">' + head.map(function (h, i) { var right = (st.tab === 'pos' && (i === 4 || i === 6)) || (st.tab === 'cf' && i === 4) || (st.tab === 'mk' && i === 3) || (st.tab === 'exc' && i === 3); return '<div class="gc ' + (right ? 'n' : 'l') + '" role="columnheader">' + h + '</div>'; }).join('') + '</div>' : '';
+    var title = proj ? 'Project | ' + PROJ.name : 'Data Set | ' + d.snap + ' (as-of ' + d.asof + ')';
+    var crumb = proj ? 'Projects / <b>' + PROJ.name + ' - Data</b>' : 'Workspace / Data sets / <b>' + d.snap + '</b>';
+    var sub = proj ? 'The data set this project runs on' : 'Records as loaded. View only.';
+    var pt = '';
+    if (proj) {
+      var tn = ['Settings', 'Data', 'Inputs', 'Run', 'Results', 'What-If', 'Compare'];
+      pt = '<div class="ptabs2">' + tn.map(function (t) { return '<button type="button" class="' + (t === 'Data' ? 'on' : '') + '">' + t + '</button>'; }).join('') + '</div>';
+    }
+    var banner = '';
+    if (st.ctx === 'step1') banner = '<div class="banner"><i>i</i><span><b>Step 1 of 4: Data.</b> Explore the data set before you continue. You can come back to this tab at any step.</span></div>';
+    if (st.ctx === 'step4') banner = '<div class="banner"><i>i</i><span><b>Step 4 of 4: Results.</b> This project has been run. You are looking at the data set the run used, as loaded ' + d.loaded + '. It cannot change.</span></div>';
+    var bar = '<div class="bar"><span><b>' + d.snap + '</b></span><span class="pill lock">' + (proj ? 'Locked to this project' : 'View only') + '</span><span style="font-size:11px;color:#4a5a70">As-of ' + d.asof + ' &middot; Loaded ' + d.loaded + ' &middot; ' + d.rec + ' records' + (d.exc ? ' &middot; ' + d.exc + ' excluded' : '') + '</span>' +
+      '<span class="spacer">' + (proj ? '' : '<span style="font-size:11px;color:#4a5a70">' + (d.used.length ? 'Used by ' + d.used.map(esc).join(', ') : 'No project uses this data set yet') + '</span>') + '<button type="button" class="btn">&#10697; Export CSV</button></span></div>';
+    var back = proj ? '' : '<div style="padding:12px 24px 0"><button type="button" class="lnk" data-back="1">&lsaquo; All data sets</button></div>';
+    var groups = ['All', 'Cash and reserves', 'Non-maturity deposits', 'Securities'];
+    var filt = st.tab === 'pos' ? '<label class="fld">Product group<select class="sel" data-grp="1" style="min-width:200px;font-size:11px">' + groups.map(function (g) { return '<option' + (g === st.grp ? ' selected' : '') + '>' + (g === 'All' ? 'All product groups' : g) + '</option>'; }).join('') + '</select></label>' : '';
+    return '<div class="aframe" style="min-height:0">' + aside(proj ? 'proj' : 'ds') + '<div class="amain"><div class="crumb">' + crumb + '</div>' +
+      '<div class="ahead"><div><h1>' + title + '</h1><div class="d">' + sub + '</div></div></div>' + pt + back + bar + banner +
+      '<div class="card"><div class="filters">' + filt + '<label class="fld">Entity<select class="sel" style="min-width:200px;font-size:11px"><option>All entities</option><option>Bank A</option><option>Bank B</option></select></label><label class="fld">Search<input class="sel" type="text" placeholder="Account or name" style="min-width:200px;font-size:11px"></label></div>' +
+      '<div class="tabs" role="tablist">' + tabHtml + '</div><div class="ghint" style="padding-top:10px">' + note + '</div>' +
+      '<div class="gwrap"><div class="grid" role="table" style="min-width:760px">' + hdrRow + rows + '</div></div></div></div></div>';
+  }
+
+  function callouts() {
+    var a = '<div class="cn"><b>Look at the real records.</b>Account, entity, balance, maturity and rate, as they were loaded. Filter by product group or entity.</div>' +
+      '<div class="cn"><b>See what was left out.</b>The Excluded records tab lists anything a run could not map, with the reason.</div>';
+    if (st.ctx === 'step1') a = '<div class="cn"><b>The Data tab is this viewer.</b>On step 1 it is the data explorer, now built into ILST.</div>' + a;
+    if (st.ctx === 'step4') a = '<div class="cn"><b>Still reachable after the run.</b>The Data tab stays open on every step. A user checking a result can go straight to the data behind it, without Snowflake.</div>' + a;
+    if (st.ctx === 'library') a = '<div class="cn"><b>No project needed.</b>Open any data set from the Data sets page, including one nobody has run yet.</div>' + a;
+    return a;
+  }
+
+  function render() {
+    document.getElementById('s1').innerHTML = list();
+    document.getElementById('s2').innerHTML = viewer();
+    document.getElementById('s2c').innerHTML = callouts();
+    document.querySelectorAll('#ctxseg button').forEach(function (b) { var on = b.getAttribute('data-c') === st.ctx; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    document.querySelectorAll('[data-view]').forEach(function (b) { b.onclick = function () { st.ctx = 'library'; st.ds = +b.getAttribute('data-view'); st.tab = 'pos'; render(); document.getElementById('s2').scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
+    document.querySelectorAll('[data-tab]').forEach(function (b) { b.onclick = function () { st.tab = b.getAttribute('data-tab'); render(); }; });
+    var g = document.querySelector('[data-grp]'); if (g) g.onchange = function () { st.grp = g.value === 'All product groups' ? 'All' : g.value; render(); };
+    var bk = document.querySelector('[data-back]'); if (bk) bk.onclick = function () { document.getElementById('s1').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  document.querySelectorAll('#ctxseg button').forEach(function (b) { b.onclick = function () { st.ctx = b.getAttribute('data-c'); st.tab = 'pos'; render(); }; });
+  render();
+})();
+</script>
+</body>
+</html>

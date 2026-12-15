@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILST concepts: Assumptions Changes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="changes">
+<nav class="pnav" id="pnav" aria-label="Prototype pages"></nav>
+<main>
+  <h1>Assumptions Changes</h1>
+  <p class="sub">The assumption tables with the change layered in. It looks and works like the Assumption Tables, so you browse product groups and tables the same way, but every cell shows three values: the 1st set, the 2nd set, and the change between them.</p>
+
+  <h2>Where this page is used</h2>
+  <p class="h2sub">The highlighted shape is the part of the concept map this page appears in.</p>
+  <div class="usage" id="usage"></div>
+  <div class="note">Every assumption is shown, not only the ones that changed. Changed cells are tinted so they stand out.</div>
+
+  <h2>The screen</h2>
+  <p class="h2sub">Use the assumption version dropdown to pick the 2nd set. The 1st set is always the one before it: R4 against R3, R3 against R2, What-if 2 against R3. Release R1 is the initial set, so there is nothing to compare it with.</p>
+  <div class="scwrap">
+    <div class="fscroll" id="screen"></div>
+    <div class="callcol">
+    <div class="callout side" role="note"><svg width="40" height="14" viewBox="0 0 40 14" aria-hidden="true"><path d="M40 7H6M12 2L6 7l6 5" fill="none" stroke="#7a4b00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Locked inside a comparison.</b> The two sets are fixed by what is being compared, so this dropdown is frozen there. Here it is open so you can browse the pairs.</span></div>
+    <div class="callout side tabcall" id="tabcall" role="note"><svg width="40" height="14" viewBox="0 0 40 14" aria-hidden="true"><path d="M40 7H6M12 2L6 7l6 5" fill="none" stroke="#7a4b00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>A dot on a tab means it has changes.</b> The dot shows when any value on that tab differs from the 1st set, so you know which tabs to open. Tabs with no dot are unchanged.</span></div>
+    </div>
+  </div>
+</main>
+<script src="nav.js"></script>
+<script src="concept.js"></script>
+<script src="assumptions.js"></script>
+<script>
+  mountUsage(document.getElementById('usage'), 'changes');
+  var v = new URLSearchParams(location.search).get('v');
+  var all = ['R4', 'R3', 'R2', 'R1', 'WI'];
+  mountAssumptions(document.getElementById('screen'), {
+    versions: all,
+    initial: all.indexOf(v) >= 0 ? v : 'R4',
+    toggle: false,
+    compare: true
+  });
+  // keep the tab callout level with the tab row, whatever the version or banner above it
+  (function () {
+    var wrap = document.querySelector('.scwrap'), call = document.getElementById('tabcall'), scr = document.getElementById('screen');
+    function place() {
+      var t = scr.querySelector('.tabs'); if (!t) return;
+      var top = t.getBoundingClientRect().top - wrap.getBoundingClientRect().top + t.offsetHeight / 2 - call.offsetHeight / 2;
+      call.style.top = Math.max(top, 140) + 'px';
+    }
+    new MutationObserver(place).observe(scr, { childList: true, subtree: true });
+    window.addEventListener('resize', place); place();
+  })();
+</script>
+</body>
+</html>

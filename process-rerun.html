@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILST concepts: Processing a project - Running and re-running</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.steps4 .s{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13px;line-height:18px;color:var(--muted)}
+.steps4 .s b{display:block;color:var(--navy);font-size:14px;margin-bottom:2px}
+.steps4 .s .n{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--soft)}
+.steps4 .s.focus{border:2px solid var(--navy);background:#f3f7fb}
+.steps4 .s.focus .n{color:#2d6aa3}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cards3 .c{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:13.5px;line-height:20px;color:var(--muted)}
+.cards3 .c b{display:block;color:var(--navy);margin-bottom:4px;font-size:14px}
+.qlist{background:#fff;border:1px solid var(--line);border-radius:8px;margin:0;padding:0;list-style:none;counter-reset:q}
+.qlist li{counter-increment:q;padding:14px 20px 14px 52px;border-bottom:1px solid #eceef1;position:relative;font-size:13.5px;line-height:20px;color:var(--muted)}
+.qlist li:last-child{border-bottom:0}
+.qlist li:before{content:counter(q);position:absolute;left:18px;top:14px;width:22px;height:22px;border-radius:50%;background:#e8f1fa;color:#1d4f80;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.qlist li b{color:var(--navy)}
+.qlist li .lean{display:block;margin-top:4px;font-size:12.5px;color:#1f4f75}
+.ctxbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+.ctxbar .lbl{font-size:13px;font-weight:600;color:var(--navy)}
+.seg{display:inline-flex}
+.seg button{padding:7px 14px;min-height:38px;font-size:13px;background:#fff;border:1px solid #c3ccd6;color:var(--navy);margin-left:-1px}
+.seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.seg button:last-child{border-radius:0 6px 6px 0}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.cwrap{display:flex;gap:18px;align-items:flex-start}
+.cwrap .fscroll{flex:1 1 0;min-width:0}
+.ccol{flex:none;width:250px;display:flex;flex-direction:column;gap:14px;padding-top:70px}
+.ccol .cn{background:#fff8e8;border:1px solid #7a4b00;border-radius:6px;padding:9px 12px;font-size:12px;line-height:16px;color:#4a3000}
+.ccol .cn b{display:block}
+.ptabs2{display:flex;gap:22px;padding:0 24px;border-bottom:1px solid #eceef1;margin-top:14px}
+.ptabs2 button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0 8px;min-height:38px;font-size:12px;color:var(--soft)}
+.ptabs2 button.on{border-bottom-color:var(--navy);color:var(--navy);font-weight:700}
+.lnk{color:#1f4f75;font-weight:600;text-decoration:none;background:none;border:0;padding:0;font-size:11px;cursor:pointer}
+.lnk:hover{text-decoration:underline}
+.pill.warn{background:#fdf0d5;color:#7a4b00}
+.pill.lock{background:#eef0f3;color:#3a4a60}
+.dtab{font-variant-numeric:tabular-nums}
+.gc.l{align-items:flex-start}
+.gc.n{align-items:flex-end}
+.ghint{font-size:11px;color:#4a5a70;padding:0 14px 8px}
+.chkrow{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted);padding-top:18px}
+@media (max-width:1100px){.cwrap{flex-direction:column}.ccol{width:auto;padding-top:0}.steps4,.cards3{grid-template-columns:1fr}}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 24px}
+.vgrid label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:var(--navy)}
+.vgrid .sel{font-size:12px;min-height:38px}
+.vgrid .help{font-size:11px;font-weight:400;color:#4a5a70}
+.warnbox{margin:0 24px 14px;padding:10px 14px;border:1px solid #7a4b00;background:#fff8e8;border-radius:6px;font-size:12px;line-height:17px;color:#4a3000}
+.okbox{margin:0 24px 14px;padding:10px 14px;border:1px solid #1f6b3a;background:#eef8f1;border-radius:6px;font-size:12px;line-height:17px;color:#14502a}
+.pill.prod{background:#dff3e6;color:#14502a}
+.pill.sup{background:#eef0f3;color:#3a4a60}
+table.mx{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:13px}
+table.mx th,table.mx td{text-align:left;padding:10px 14px;border-bottom:1px solid #eceef1;vertical-align:top;color:var(--muted);line-height:18px}
+table.mx th{color:var(--navy);font-size:12px;background:#f6f8fa}
+table.mx td b{color:var(--navy)}
+.runrow{display:flex;justify-content:flex-end;gap:10px;padding:0 24px 18px}
+.runrow .btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+</style>
+</head>
+<body data-page="proc-rerun">
+<nav class="pnav" id="pnav" aria-label="Prototype pages"></nav>
+<main>
+  <h1>Processing a project: Running and re-running</h1>
+  <p class="sub">Step 3 runs the calculations and the causal forecaster. This page is about who can start a run, which versions of the chart of accounts and assumptions it can use, and whether a finished run can be run again.</p>
+
+  <h2>Starting point</h2>
+  <p class="h2sub">Two settled points, then the open questions.</p>
+  <div class="cards3">
+    <div class="c"><b>Only approved versions are selectable</b>A draft or unapproved chart of accounts or assumption set never appears in the run setup. No check is needed for it, because the choice does not exist.</div>
+    <div class="c"><b>Production is the current approved version</b>Each chart of accounts and each assumption set has one Production version. Older approved versions become Superseded.</div>
+    <div class="c"><b>The open part is Superseded</b>When, and by whom, may a run use a Superseded version? The matrix below is one proposal.</div>
+  </div>
+
+  <h2>Questions to settle</h2>
+  <ol class="qlist">
+    <li><b>Should a user be able to re-run a finished run?</b><span class="lean">Concept: yes. A re-run is a new run linked to the original. It never overwrites the original or its results.</span></li>
+    <li><b>Should a re-run default to the same versions the original used?</b><span class="lean">Concept: yes. The default reproduces the original. Switching to current Production is one choice away.</span></li>
+    <li><b>May a re-run use a Superseded chart of accounts or assumption version?</b><span class="lean">Concept: yes, on a re-run only, with a visible warning and a required reason.</span></li>
+    <li><b>New data that just arrived: Production only?</b><span class="lean">Concept: yes. A run on the latest data set can only use Production versions. No Superseded choice is offered.</span></li>
+    <li><b>What if a re-run switches to newer data?</b> It then behaves like a new run.<span class="lean">Concept: the version lists drop back to Production only.</span></li>
+    <li><b>How are re-runs labelled afterwards?</b> Anyone reading results should see that a run used Superseded versions.<span class="lean">Concept: a label on the run, in the Project library, and on exports.</span></li>
+    <li><b>Who may use a Superseded version?</b><span class="lean">Open: any user who can run, or only a role with that permission? Needs a decision.</span></li>
+    <li><b>Limits on how old?</b> Is every Superseded version allowed, or only the most recent ones?<span class="lean">Open: needs a decision.</span></li>
+  </ol>
+
+  <h2>Which versions can a run use</h2>
+  <table class="mx">
+    <tr><th>Situation</th><th>Data set</th><th>Chart of accounts</th><th>Assumption set</th><th>Checks</th></tr>
+    <tr><td><b>New run on the latest data</b></td><td>Latest, as loaded</td><td>Production only</td><td>Production only</td><td>None needed</td></tr>
+    <tr><td><b>Re-run of a historical run, same data</b></td><td>Original data set</td><td>Original (default), Production, or Superseded</td><td>Original (default), Production, or Superseded</td><td>Warning and reason when any Superseded version is chosen</td></tr>
+    <tr><td><b>Re-run switched to the latest data</b></td><td>Latest, as loaded</td><td>Production only</td><td>Production only</td><td>None needed. Acts as a new run.</td></tr>
+  </table>
+
+  <h2>The concept</h2>
+  <p class="h2sub">The run setup on step 3. Switch between a new run and a re-run to see what changes.</p>
+  <div class="ctxbar">
+    <span class="lbl" id="ctxl">Run setup for</span>
+    <div class="seg" role="group" aria-labelledby="ctxl" id="ctxseg">
+      <button type="button" data-c="new" class="on" aria-pressed="true">New run on latest data</button>
+      <button type="button" data-c="rerun" aria-pressed="false">Re-run of a historical run</button>
+    </div>
+  </div>
+  <div class="cwrap">
+    <div class="fscroll"><div id="s1"></div></div>
+    <div class="ccol" id="sc"></div>
+  </div>
+
+  <h2>Rules in this concept</h2>
+  <div class="note rules">
+    <ul>
+      <li>Only approved versions can be selected. Drafts never appear.</li>
+      <li>A run on the latest data uses Production versions only.</li>
+      <li>A re-run is a new run linked to the original. The original and its results never change.</li>
+      <li>A re-run defaults to the versions the original used. Choosing Superseded needs a reason and is labelled everywhere the run appears.</li>
+    </ul>
+  </div>
+</main>
+<script src="nav.js"></script>
+<script>
+(function () {
+  var COA = [['v7', 'Production', 'effective 2026-09-01'], ['v6', 'Superseded', '2026-06-01 to 2026-08-31'], ['v5', 'Superseded', '2026-03-01 to 2026-05-31']];
+  var ASM = [['v12', 'Production', 'approved 2026-09-15'], ['v11', 'Superseded', '2026-06-10 to 2026-09-14'], ['v10', 'Superseded', '2026-03-05 to 2026-06-09']];
+  var ORIG = { name: 'Q2 2026 Quarterly ILST', asof: '2026-06-30', coa: 'v6', asm: 'v11' };
+  var LATEST = '2026-10-02';
+  var st = { ctx: 'new', data: 'orig', coa: 'v7', asm: 'v12', reason: '' };
+  var esc = function (x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var aside = function () {
+    var it = function (l, on) { return '<div class="it' + (on ? ' act' : '') + '"><i></i>' + l + '</div>'; };
+    return '<div class="aside"><div class="logo"><svg width="46" height="28" viewBox="0 0 46 28" role="img" aria-label="Empyrean Solutions"><path d="M2 26V14M8 26V8M14 26V3M20 26V10M26 26V5M32 26V12M38 26V9M44 26V16" stroke="#fff" stroke-width="3.2" fill="none"></path></svg></div><div class="org">ILST</div>' +
+      '<div class="it"><i></i>Workspace</div><div class="asub">' + it('Projects', 1) + it('Data sets') + it('Market data') + '</div>' +
+      '<div class="it"><i></i>Assumption Library</div><div class="it"><i></i>Governance</div><div class="user"><span class="av">EC</span>Eoin Cronin</div></div>';
+  };
+  function opts(list, cur, rerunOrig, restrict) {
+    var L = restrict ? list.filter(function (x) { return x[1] === 'Production'; }) : list;
+    return L.map(function (x) {
+      var lbl = x[0] + ' (' + x[1] + ', ' + x[2] + ')' + (rerunOrig === x[0] ? ' - used by original' : '');
+      return '<option value="' + x[0] + '"' + (cur === x[0] ? ' selected' : '') + '>' + lbl + '</option>';
+    }).join('');
+  }
+  function status(list, v) { return (list.filter(function (x) { return x[0] === v; })[0] || [])[1]; }
+  function reset() {
+    if (st.ctx === 'new') { st.coa = 'v7'; st.asm = 'v12'; st.data = 'latest'; }
+    else { st.data = 'orig'; st.coa = ORIG.coa; st.asm = ORIG.asm; }
+    st.reason = '';
+  }
+  function screen() {
+    var rerun = st.ctx === 'rerun';
+    var restrict = !rerun || st.data === 'latest';
+    if (restrict) { if (status(COA, st.coa) !== 'Production') st.coa = 'v7'; if (status(ASM, st.asm) !== 'Production') st.asm = 'v12'; }
+    var sup = status(COA, st.coa) === 'Superseded' || status(ASM, st.asm) === 'Superseded';
+    var banner = '';
+    if (!rerun) banner = '<div class="okbox"><b>New run on the latest data.</b> Only Production versions can be used, so there is nothing to choose between.</div>';
+    else if (st.data === 'latest') banner = '<div class="okbox"><b>Switched to the latest data.</b> This now acts as a new run, so only Production versions are offered.</div>';
+    else if (sup) banner = '<div class="warnbox"><b>This re-run uses Superseded versions.</b> ' + (status(COA, st.coa) === 'Superseded' ? 'Chart of accounts ' + st.coa + '. ' : '') + (status(ASM, st.asm) === 'Superseded' ? 'Assumption set ' + st.asm + '. ' : '') + 'The run will be labelled "Re-run with Superseded versions" in the Project library, in results and in exports. Enter a reason to continue.</div>';
+    else if (st.coa === ORIG.coa && st.asm === ORIG.asm) banner = '<div class="okbox"><b>Same versions as the original run.</b> This re-run reproduces ' + ORIG.name + '.</div>';
+    else banner = '<div class="okbox"><b>Current Production versions.</b> Results will differ from the original run because the versions changed.</div>';
+    var dataSel = rerun ? '<label>Data set<select class="sel" id="dsel"><option value="orig"' + (st.data === 'orig' ? ' selected' : '') + '>Original: as-of ' + ORIG.asof + '</option><option value="latest"' + (st.data === 'latest' ? ' selected' : '') + '>Latest: as-of ' + LATEST + '</option></select><span class="help">A re-run defaults to the data set the original used.</span></label>' :
+      '<label>Data set<select class="sel" disabled><option>Latest: as-of ' + LATEST + '</option></select><span class="help">Loaded 2026-10-03 06:01</span></label>';
+    var origHint = rerun && st.data === 'orig';
+    var reasonBox = (rerun && sup && st.data === 'orig') ? '<div class="vgrid" style="grid-template-columns:1fr;padding-top:0"><label>Reason for using a Superseded version (required)<input class="sel" id="rsn" type="text" value="' + esc(st.reason) + '" placeholder="For example: reproduce the figures given to the regulator" style="width:100%"></label></div>' : '';
+    var disabled = (rerun && sup && st.data === 'orig' && !st.reason.trim());
+    var title = rerun ? 'Project | ' + ORIG.name + ' (re-run)' : 'Project | Daily ILST';
+    return '<div class="aframe" style="min-height:0">' + aside() + '<div class="amain"><div class="crumb">Projects / <b>' + (rerun ? ORIG.name : 'Daily ILST') + ' - Run</b></div>' +
+      '<div class="ahead"><div><h1>' + title + '</h1><div class="d">Step 3 of 4: Run the calculations and the causal forecaster.</div></div></div>' +
+      '<div class="card" style="margin-top:14px"><div class="vgrid">' + dataSel +
+      '<label>Chart of accounts version<select class="sel" id="csel">' + opts(COA, st.coa, origHint ? ORIG.coa : null, restrict) + '</select><span class="help">' + (restrict ? 'Production only' : 'Approved versions only. Drafts are never listed.') + '</span></label>' +
+      '<label>Assumption set version<select class="sel" id="asel">' + opts(ASM, st.asm, origHint ? ORIG.asm : null, restrict) + '</select><span class="help">' + (restrict ? 'Production only' : 'Approved versions only. Drafts are never listed.') + '</span></label>' +
+      '<label>Versions in effect<span style="padding-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill ' + (status(COA, st.coa) === 'Production' ? 'prod' : 'sup') + '">Chart of accounts ' + st.coa + ': ' + status(COA, st.coa) + '</span><span class="pill ' + (status(ASM, st.asm) === 'Production' ? 'prod' : 'sup') + '">Assumptions ' + st.asm + ': ' + status(ASM, st.asm) + '</span></span></label></div>' +
+      banner + reasonBox +
+      '<div class="runrow"><button type="button" class="btn">Cancel</button><button type="button" class="btn pri"' + (disabled ? ' disabled style="opacity:.5"' : '') + '>' + (rerun ? 'Start re-run' : 'Start run') + '</button></div></div>' +
+      (rerun ? '<div class="card" style="margin-top:14px;padding:12px 24px;font-size:12px;color:#3a4a60"><b style="color:var(--navy)">Original run:</b> ' + ORIG.name + ', as-of ' + ORIG.asof + ', chart of accounts ' + ORIG.coa + ', assumptions ' + ORIG.asm + '. The re-run is saved as a new run linked to it. The original results do not change.</div>' : '') + '</div></div>';
+  }
+  function callouts() {
+    var a = '';
+    if (st.ctx === 'new') a = '<div class="cn"><b>No choice to make.</b>On the latest data the run takes Production versions. Drafts and Superseded versions are not offered.</div><div class="cn"><b>Open: who can run?</b>Any user with run access, or a narrower role?</div>';
+    else a = '<div class="cn"><b>Defaults reproduce the original.</b>Same data set, chart of accounts and assumptions as the first run.</div><div class="cn"><b>Superseded is a deliberate step.</b>Warning, required reason, and a label on the run wherever it appears.</div><div class="cn"><b>Latest data resets the lists.</b>Choosing newer data drops back to Production only.</div>';
+    return a;
+  }
+  function render() {
+    document.getElementById('s1').innerHTML = screen();
+    document.getElementById('sc').innerHTML = callouts();
+    document.querySelectorAll('#ctxseg button').forEach(function (b) { var on = b.getAttribute('data-c') === st.ctx; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    var c = document.getElementById('csel'), s = document.getElementById('asel'), d = document.getElementById('dsel'), r = document.getElementById('rsn');
+    if (c) c.onchange = function () { st.coa = c.value; render(); };
+    if (s) s.onchange = function () { st.asm = s.value; render(); };
+    if (d) d.onchange = function () { st.data = d.value; if (st.data === 'latest') { st.coa = 'v7'; st.asm = 'v12'; } else { st.coa = ORIG.coa; st.asm = ORIG.asm; } render(); };
+    if (r) r.oninput = function () { st.reason = r.value; var btn = document.querySelector('.runrow .pri'); if (btn) { btn.disabled = !r.value.trim(); btn.style.opacity = r.value.trim() ? '' : '.5'; } };
+  }
+  document.querySelectorAll('#ctxseg button').forEach(function (b) { b.onclick = function () { st.ctx = b.getAttribute('data-c'); reset(); render(); }; });
+  reset(); render();
+})();
+</script>
+</body>
+</html>

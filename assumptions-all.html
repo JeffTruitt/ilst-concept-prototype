@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILST concepts: Assumptions - Show All Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="all">
+<nav class="pnav" id="pnav" aria-label="Prototype pages"></nav>
+<main>
+  <h1>Assumptions - Show All Concept</h1>
+  <p class="sub">A concept for the assumption tables where the Product group dropdown has an option, All product groups, and it is the default. Every assumption tab is shown and each tab lists only the accounts that have that assumption type assigned, grouped under their product group. Pick one product group and the tabs collapse to the ones that apply to it. That way assumptions can be compared and entered across product types.</p>
+
+  <h2>Where this page is used</h2>
+  <p class="h2sub">The highlighted shape is the part of the concept map this page appears in.</p>
+  <div class="usage" id="usage"></div>
+  <div class="note">Open the draft (R4) and try it: with All product groups selected, edit Haircut and Deposit runoff without leaving the page. Production and Historical sets show the same layout, view only.</div>
+
+  <h2>The screen</h2>
+  <p class="h2sub">Switch Product group between All product groups and a single group and watch the tabs change. The dot on a tab marks changes against the previous set.</p>
+  <div class="scwrap">
+    <div class="fscroll" id="screen"></div>
+    <div class="callcol">
+    <div class="callout side tabcall" id="c1" role="note"><svg width="40" height="14" viewBox="0 0 40 14" aria-hidden="true"><path d="M40 7H6M12 2L6 7l6 5" fill="none" stroke="#7a4b00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Pick a product group and the tabs shrink.</b> With All product groups, every assumption tab is shown. Choose one group and only the tabs assigned to it remain.</span></div>
+    <div class="callout side tabcall" id="c2" role="note"><svg width="40" height="14" viewBox="0 0 40 14" aria-hidden="true"><path d="M40 7H6M12 2L6 7l6 5" fill="none" stroke="#7a4b00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Accounts follow the assumption.</b> A tab lists an account only if that account has the assumption attribute assigned. Accounts are grouped under their product group, so one tab can span several groups.</span></div>
+    </div>
+  </div>
+</main>
+<script src="nav.js"></script>
+<script src="concept.js"></script>
+<script src="assumptions.js"></script>
+<script>
+  mountUsage(document.getElementById('usage'), 'all');
+  var v = new URLSearchParams(location.search).get('v');
+  mountAssumptions(document.getElementById('screen'), {
+    versions: ['R4', 'R3', 'R2', 'R1', 'WI'],
+    initial: ['R4', 'R3', 'R2', 'R1', 'WI'].indexOf(v) >= 0 ? v : 'R4',
+    toggle: true,
+    all: true
+  });
+  // level the callouts with what they describe: c1 with the Product group filter, c2 with the grid
+  (function () {
+    var wrap = document.querySelector('.scwrap'), scr = document.getElementById('screen');
+    function put(id, el, minTop) {
+      var c = document.getElementById(id); if (!el) return;
+      var r = el.getBoundingClientRect(), top = r.top - wrap.getBoundingClientRect().top + Math.min(r.height, 60) / 2 - c.offsetHeight / 2;
+      c.style.top = Math.max(top, minTop || 0) + 'px';
+    }
+    function place() {
+      var f = scr.querySelector('.filters'), g = scr.querySelector('.gwrap');
+      put('c1', f, 0); put('c2', g, 0);
+      var c1 = document.getElementById('c1'), c2 = document.getElementById('c2');
+      var bottom = parseFloat(c1.style.top) + c1.offsetHeight + 12;
+      if (parseFloat(c2.style.top) < bottom) c2.style.top = bottom + 'px';
+    }
+    new MutationObserver(place).observe(scr, { childList: true, subtree: true });
+    window.addEventListener('resize', place); place();
+  })();
+</script>
+</body>
+</html>

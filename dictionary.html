@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILST concepts: Dictionary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="dictionary">
+<nav class="pnav" id="pnav" aria-label="Prototype pages"></nav>
+<main>
+  <h1>Dictionary</h1>
+  <p class="sub">The words used across ILST and what each one means, so the screens, the wireframes and the conversation all use them the same way. Terms are listed A to Z and added one at a time.</p>
+  <div class="dlayout">
+    <aside class="dside" aria-label="Dictionary terms">
+      <ul class="dlist" id="dlist"></ul>
+    </aside>
+    <div class="dict">
+    <section class="term" id="compare">
+      <h2>Compare</h2>
+      <div class="pos">noun &middot; the last tab of a <a href="#project">project</a> or a <a href="#whatif">what-if</a> &middot; shown on screen as <b>Compare</b></div>
+      <p class="def">The tab where the project or what-if you are looking at is compared with something else: a prior project, or any what-if on the project. It shows only what differs: the assumptions that changed and the results that moved.</p>
+
+      <h3>Rules</h3>
+      <ul>
+        <li>Every project and every what-if has a Compare tab, and it is always the last tab.</li>
+        <li>On a project, the user picks what to compare with: a what-if on the project, or a prior project.</li>
+        <li>On a what-if, the default is the project it was opened from (the main scenario). The user can change it the same way as on a project.</li>
+        <li>There is no separate Comparison object and no Comparisons entry in the navigation. A comparison is a view, not something saved.</li>
+        <li>Nothing in it is edited: it shows the two sides as they are, locked to their versions.</li>
+      </ul>
+    </section>
+    <section class="term" id="whatif">
+      <h2>What-if</h2>
+      <div class="pos">noun &middot; a child of a <a href="#project">project</a> &middot; shown on screen as <b>What-If | name</b></div>
+      <p class="def">A copy of a project whose assumptions can be changed, to see what moves the ratio. A what-if looks and works exactly like a project: the same tabs, the same screens, the same way to run it. It never changes the project it came from and is not for reporting.</p>
+
+      <h3>Same as a project, except</h3>
+      <table>
+        <thead><tr><th></th><th>Project</th><th>What-if</th></tr></thead>
+        <tbody>
+          <tr><td>Tabs</td><td>Settings, Data, Inputs, Run, Results, What-If, Compare</td><td>Settings, Data, Inputs, Run, Results, Compare. No What-If tab, because a what-if has no what-ifs of its own.</td></tr>
+          <tr><td>Data</td><td>Its own dataset</td><td>The same dataset as its project. It never has data of its own.</td></tr>
+          <tr><td>Assumptions</td><td>One approved version, locked</td><td>Its own what-if version, starting from the project&rsquo;s release. The user edits the changes on the Inputs tab.</td></tr>
+          <tr><td>Run</td><td>Run from the Run tab</td><td>Run from the Run tab, the same way</td></tr>
+          <tr><td>Compare tab default</td><td>The user picks</td><td>Compared with the project it came from</td></tr>
+          <tr><td>For reporting</td><td>Yes, once attested</td><td>No</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Rules</h3>
+      <ul>
+        <li>A what-if is a child of exactly one project. The project&rsquo;s What-If tab lists its what-ifs, and a what-if opens from there.</li>
+        <li>The what-if name is edited on its Settings tab, the same way as a project name.</li>
+        <li>The what-if version of the assumptions is not approved. It can be promoted to a draft, and then it starts the approval process.</li>
+        <li>It is built from the same screens and components as a project. Anything built for one is built for both.</li>
+      </ul>
+
+      <h3>Where you see it</h3>
+      <ul>
+        <li>On the What-If tab of its project.</li>
+        <li>As the page title, What-If | name, with the project it came from in the breadcrumb.</li>
+      </ul>
+    </section>
+    <section class="term" id="project">
+      <h2>Project</h2>
+      <div class="pos">noun &middot; shown on screen as <b>Project | name</b>, for example Project | Q3 2026 Quarterly ILST</div>
+      <p class="def">A holder for results. A project contains the results of a stress test, together with the one <a href="#version">version</a> of each part of the setup that produced them: chart of accounts, assumptions, scenarios, entities, and limits &amp; triggers.</p>
+
+      <h3>What a project holds</h3>
+      <table>
+        <thead><tr><th>Item</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td>Results</td><td>The outcome of the stress test, checked against the limits and triggers.</td></tr>
+          <tr><td>Chart version</td><td>The chart of accounts the results were produced with.</td></tr>
+          <tr><td>Assumption version</td><td>The assumptions the results were produced with.</td></tr>
+          <tr><td>Scenarios version</td><td>The scenarios the results were produced with.</td></tr>
+          <tr><td>Entities version</td><td>The entities the results were produced with.</td></tr>
+          <tr><td>Limits &amp; Triggers version</td><td>The limits and triggers the results were checked against.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Rules</h3>
+      <ul>
+        <li>A project holds exactly one version of each part. These are locked: the dropdowns still show which version the project uses, but they cannot be changed inside the project.</li>
+        <li>Because the versions are locked, the results can always be explained and reproduced.</li>
+        <li>A project made when a version was Production keeps pointing at it after it is Superseded. Opening that earlier project shows the historical versions, view only.</li>
+        <li>A <a href="#whatif">what-if</a> is a child of a project. It looks and works like a project, with its own what-if version of the assumptions, which is not approved.</li>
+        <li>Every project has a <a href="#compare">Compare</a> tab, the last tab, to compare it with a prior project or a what-if.</li>
+      </ul>
+
+      <h3>Where you see it</h3>
+      <ul>
+        <li>Under <b>Projects</b> in the navigation. What-ifs are opened from the What-If tab of a project.</li>
+        <li>As the page title, Project | name, with tabs for its data, assumptions and chart of accounts.</li>
+      </ul>
+    </section>
+    <section class="term" id="version">
+      <h2>Version</h2>
+      <div class="pos">noun &middot; shown on screen as <b>Assumption version</b>, <b>Chart version</b> and so on</div>
+      <p class="def">A named, saved state of one part of the ILST setup. A version can be picked from a dropdown, compared with another version, and locked to a project. A version only becomes Production by going through an approval process; once it is Production it is never edited, and a change means a new version.</p>
+
+      <h3>What has versions</h3>
+      <table>
+        <thead><tr><th>Part of the setup</th><th>What the version holds</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>Chart of accounts</td><td>The accounts, their attributes and their mapping. Shown as <b>Chart version</b>.</td><td>V2, V3, V4</td></tr>
+          <tr><td>Assumptions</td><td>The behaviour assumptions for every product group, account and scenario. Shown as <b>Assumption version</b>.</td><td>Release R1 to R4, What-if 2</td></tr>
+          <tr><td>Scenarios</td><td>The list of stress scenarios and how each is defined. Scenarios have no Production status: a version is simply saved, with no approval.</td><td></td></tr>
+          <tr><td>Entities</td><td>The legal entities that are tested and how they roll up.</td><td></td></tr>
+          <tr><td>Limits &amp; Triggers</td><td>The limits and trigger levels results are checked against.</td><td></td></tr>
+        </tbody>
+      </table>
+      <p class="tnote">Chart of accounts, assumptions, entities and limits &amp; triggers follow the statuses and the approval process below. <b>Scenarios do not:</b> a scenarios version is saved, and that is all. It has no Draft, Production or Superseded status and needs no approval.</p>
+
+      <h3>Status of a version</h3>
+      <table>
+        <thead><tr><th>Status</th><th>Can it be changed?</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><span class="chip draft">Draft</span></td><td>Yes</td><td>Being worked on. Save it, then submit it for approval by a second user.</td></tr>
+          <tr><td><span class="chip prod">Production</span></td><td>No, view only</td><td>The current approved version. New projects are run with it.</td></tr>
+          <tr><td><span class="chip sup">Superseded</span></td><td>No, view only</td><td>An earlier Production version, kept as a historical record. Earlier runs still point to it.</td></tr>
+          <tr><td><span class="chip wi">What-if</span></td><td>Yes, by anyone</td><td>A version that lives only inside a what-if. It is not approved and no run can use it unless it is promoted to a draft.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>How a version becomes Production</h3>
+      <ol class="steps">
+        <li><b>Draft.</b> A user makes a new version from the current Production one and edits it. Nothing changes for anyone else yet.</li>
+        <li><b>Submit for approval.</b> The user saves the draft and submits it for approval.</li>
+        <li><b>Review.</b> A second user reviews what changed against the current Production version and approves it.</li>
+        <li><b>Production.</b> The approved version takes effect and becomes the current one. The version it replaces becomes Superseded.</li>
+      </ol>
+      <p class="tnote">A what-if version never goes through this process. It stays inside its what-if unless it is promoted to a draft, and then it starts at step 1.</p>
+
+      <h3>Rules</h3>
+      <ul>
+        <li>A version is never edited once it is Production. Only approval makes a version Production.</li>
+                <li>A project is locked to one version of each part it uses, such as one assumption version and one chart version, so its results can always be reproduced.</li>
+        <li>A what-if has its own what-if version, starting from the project's release. Promoting it to a draft starts approval.</li>
+        <li>The Compare tab shows two versions side by side: the 1st and the 2nd, with the change between them.</li>
+      </ul>
+
+      <h3>Where you see it</h3>
+      <ul>
+        <li>A version dropdown on each page for that part of the setup: <b>Assumption version</b>, <b>Chart version</b>, and the same pattern for scenarios, entities, and limits &amp; triggers.</li>
+        <li>Locked (frozen but still showing the name) inside a project or a what-if.</li>
+        <li>As the 1st and 2nd values on the Assumptions Changes page.</li>
+      </ul>
+
+    </section>
+    </div>
+  </div>
+</main>
+<script src="nav.js"></script>
+<script>
+(function () {
+  var terms = [].slice.call(document.querySelectorAll('.term')).map(function (s) { return { id: s.id, name: s.querySelector('h2').textContent }; })
+    .sort(function (a, b) { return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1; });
+  var list = '', cur = '';
+  terms.forEach(function (t) {
+    var L = t.name[0].toUpperCase();
+    if (L !== cur) { cur = L; list += '<li class="ltr" aria-hidden="true">' + L + '</li>'; }
+    list += '<li><a href="#' + t.id + '" data-t="' + t.id + '">' + t.name + '</a></li>';
+  });
+  var ul = document.getElementById('dlist'); ul.innerHTML = list;
+  function mark(id) { [].forEach.call(ul.querySelectorAll('a'), function (a) { a.classList.toggle('on', a.getAttribute('data-t') === id); }); }
+  window.addEventListener('hashchange', function () { mark(location.hash.slice(1)); });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); }); }, { rootMargin: '0px 0px -70% 0px' });
+  [].forEach.call(document.querySelectorAll('.term'), function (s) { io.observe(s); });
+  mark(location.hash ? location.hash.slice(1) : terms[0].id);
+})();
+</script>
+</body>
+</html>

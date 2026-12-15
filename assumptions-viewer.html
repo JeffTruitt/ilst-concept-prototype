@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILST concepts: Assumptions Viewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="viewer">
+<nav class="pnav" id="pnav" aria-label="Prototype pages"></nav>
+<main>
+  <h1>Assumptions Viewer</h1>
+  <p class="sub">The view-only assumptions screen. Everything is grayed out and nothing can be changed. It is the same screen wherever assumptions are opened for reading: in Settings for the Production or a Historical set, and inside a project or historical project.</p>
+
+  <h2>Where this page is used</h2>
+  <p class="h2sub">The highlighted shape is the part of the concept map this page appears in.</p>
+  <div class="usage" id="usage"></div>
+  <div class="note">When two projects are compared, the same screen appears as the Assumption change viewer, showing only the differences.</div>
+
+  <h2>The screen</h2>
+  <p class="h2sub">Use the assumption version dropdown at the top right to switch between Production and the superseded sets. Use Changes only to see what changed from the previous set.</p>
+  <div class="scwrap">
+    <div class="fscroll" id="screen"></div>
+    <div class="callout side" role="note"><svg width="40" height="14" viewBox="0 0 40 14" aria-hidden="true"><path d="M40 7H6M12 2L6 7l6 5" fill="none" stroke="#7a4b00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Locked inside a project.</b> A project has only one assumption set, so this dropdown is frozen, but it still shows which set the project uses.</span></div>
+  </div>
+</main>
+<script src="nav.js"></script>
+<script src="concept.js"></script>
+<script src="assumptions.js"></script>
+<script>
+  mountUsage(document.getElementById('usage'), 'viewer');
+  var v = new URLSearchParams(location.search).get('v');
+  mountAssumptions(document.getElementById('screen'), {
+    versions: ['R3', 'R2', 'R1'],
+    initial: ['R3', 'R2', 'R1'].indexOf(v) >= 0 ? v : 'R3',
+    toggle: true
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILST concepts: Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="project">
+<nav class="pnav" id="pnav" aria-label="Prototype pages"></nav>
+<main>
+  <h1>Project</h1>
+  <p class="sub">A project is one run: the data loaded for an as-of date, the chart of accounts, and the assumption set it was run with. Use the tabs to move between Data, Chart of Accounts, Assumptions and Project Settings.</p>
+  <div class="note">Inside a project the Chart of Accounts and the Assumptions are locked: view only, with the version dropdown frozen. Use Open a What-if to try different assumptions.</div>
+  <h2>The screen</h2>
+  <p class="h2sub">Click the tabs. Chart of Accounts opens on Positions first, then Accounts and Attributes.</p>
+  <div class="scwrap">
+    <div class="fscroll" id="screen"></div>
+    <div class="callout side" role="note"><svg width="40" height="14" viewBox="0 0 40 14" aria-hidden="true"><path d="M40 7H6M12 2L6 7l6 5" fill="none" stroke="#7a4b00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Locked inside a project.</b> The chart version and the assumption version are each fixed for this run. The frozen dropdowns still show which ones the project uses.</span></div>
+  </div>
+</main>
+<script src="nav.js"></script>
+<script src="assumptions.js"></script>
+<script src="chart.js"></script>
+<script src="project.js"></script>
+<script>mountProject(document.getElementById('screen'), { kind: 'project' });</script>
+</body>
+</html>

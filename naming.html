@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILST concepts: Header text &amp; Naming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="naming">
+<nav class="pnav" id="pnav" aria-label="Prototype pages"></nav>
+<main>
+  <h1>Header text &amp; Naming</h1>
+  <p class="sub">Every page header says what the page is, then a pipe, then a name. The words before the pipe name the kind of page and are always the same. The words after the pipe are either a fixed page name, or a name the user gave to the thing they are looking at.</p>
+
+  <h2>The pattern</h2>
+  <div class="pattern">
+    <div class="phead"><span class="pfix">Project</span><span class="ppipe">|</span><span class="pnm">(project name)</span></div>
+    <div class="plabels">
+      <div><b>Before the pipe: what it is.</b> Fixed. The user cannot change it, so the kind of page is always clear.</div>
+      <div><b>After the pipe: its name.</b> Either fixed by the product, or typed by the user when they create the thing.</div>
+    </div>
+  </div>
+
+  <h2>Examples</h2>
+  <p class="h2sub">The first two are named by the user. The rest are fixed page names, because there is only one of each.</p>
+  <div class="ex">
+    <div class="exrow"><div class="phead sm"><span class="pfix">Project</span><span class="ppipe">|</span><span class="pnm">Q3 2026 Quarterly ILST</span></div><span class="tag user">User names it</span></div>
+    <div class="exrow"><div class="phead sm"><span class="pfix">What-if Project</span><span class="ppipe">|</span><span class="pnm">What-if 4</span></div><span class="tag user">User names it</span></div>
+    <div class="exrow"><div class="phead sm"><span class="pfix">Assumption Library</span><span class="ppipe">|</span><span class="pnm fixed">Assumption Table</span></div><span class="tag fix">Fixed page name</span></div>
+    <div class="exrow"><div class="phead sm"><span class="pfix">Assumption Library</span><span class="ppipe">|</span><span class="pnm fixed">Assumption Changes</span></div><span class="tag fix">Fixed page name</span></div>
+    <div class="exrow"><div class="phead sm"><span class="pfix">Assumption Library</span><span class="ppipe">|</span><span class="pnm fixed">Chart of Accounts</span></div><span class="tag fix">Fixed page name</span></div>
+  </div>
+
+  <h2>Try naming a project</h2>
+  <p class="h2sub">Type a name. It appears after the pipe, and the same name is used wherever the project is listed.</p>
+  <div class="try">
+    <label class="fld" for="pname">Project name<input id="pname" class="tin" type="text" value="Q3 2026 Quarterly ILST" maxlength="60" autocomplete="off"></label>
+    <div class="phead" aria-live="polite"><span class="pfix">Project</span><span class="ppipe">|</span><span class="pnm" id="pout">Q3 2026 Quarterly ILST</span></div>
+    <label class="fld" for="wname">What-if project name<input id="wname" class="tin" type="text" value="What-if 4" maxlength="60" autocomplete="off"></label>
+    <div class="phead sub2" aria-live="polite"><span class="pfix">What-if Project</span><span class="ppipe">|</span><span class="pnm" id="pout2">What-if 4</span></div>
+  </div>
+
+  <h2>Rules</h2>
+  <div class="note rules">
+    <ul>
+      <li>Always write the header as <b>kind | name</b>, with a space on each side of the pipe.</li>
+      <li>The kind is the page type: Project, What-if Project, Assumption Library. It is never typed by the user.</li>
+      <li>A thing the user creates gets a name from them, shown after the pipe exactly as typed: <b>Project | (project name)</b>.</li>
+      <li>A page that exists only once uses its own fixed name after the pipe, such as Assumption Table.</li>
+      <li>The same name is used in lists, breadcrumbs and comparisons, so the user always recognises it.</li>
+    </ul>
+  </div>
+</main>
+<script src="nav.js"></script>
+<script>
+  function bind(inp, out, fallback) {
+    var i = document.getElementById(inp), o = document.getElementById(out);
+    i.addEventListener('input', function () { o.textContent = i.value.trim() || fallback; });
+  }
+  bind('pname', 'pout', '(project name)');
+  bind('wname', 'pout2', '(what-if project name)');
+</script>
+</body>
+</html>

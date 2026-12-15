@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILST concepts: Processing a project - Reloading positional data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.steps4 .s{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13px;line-height:18px;color:var(--muted)}
+.steps4 .s b{display:block;color:var(--navy);font-size:14px;margin-bottom:2px}
+.steps4 .s .n{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--soft)}
+.steps4 .s.focus{border:2px solid var(--navy);background:#f3f7fb}
+.steps4 .s.focus .n{color:#2d6aa3}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cards3 .c{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:13.5px;line-height:20px;color:var(--muted)}
+.cards3 .c b{display:block;color:var(--navy);margin-bottom:4px;font-size:14px}
+.qlist{background:#fff;border:1px solid var(--line);border-radius:8px;margin:0;padding:0;list-style:none;counter-reset:q}
+.qlist li{counter-increment:q;padding:14px 20px 14px 52px;border-bottom:1px solid #eceef1;position:relative;font-size:13.5px;line-height:20px;color:var(--muted)}
+.qlist li:last-child{border-bottom:0}
+.qlist li:before{content:counter(q);position:absolute;left:18px;top:14px;width:22px;height:22px;border-radius:50%;background:#e8f1fa;color:#1d4f80;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.qlist li b{color:var(--navy)}
+.qlist li .lean{display:block;margin-top:4px;font-size:12.5px;color:#1f4f75}
+.ctxbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 14px}
+.ctxbar .lbl{font-size:13px;font-weight:600;color:var(--navy)}
+.seg{display:inline-flex}
+.seg button{padding:7px 14px;min-height:38px;font-size:13px;background:#fff;border:1px solid #c3ccd6;color:var(--navy);margin-left:-1px}
+.seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.seg button:last-child{border-radius:0 6px 6px 0}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.cwrap{display:flex;gap:18px;align-items:flex-start}
+.cwrap .fscroll{flex:1 1 0;min-width:0}
+.ccol{flex:none;width:250px;display:flex;flex-direction:column;gap:14px;padding-top:70px}
+.ccol .cn{background:#fff8e8;border:1px solid #7a4b00;border-radius:6px;padding:9px 12px;font-size:12px;line-height:16px;color:#4a3000}
+.ccol .cn b{display:block}
+.ptabs2{display:flex;gap:22px;padding:0 24px;border-bottom:1px solid #eceef1;margin-top:14px}
+.ptabs2 button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0 8px;min-height:38px;font-size:12px;color:var(--soft)}
+.ptabs2 button.on{border-bottom-color:var(--navy);color:var(--navy);font-weight:700}
+.lnk{color:#1f4f75;font-weight:600;text-decoration:none;background:none;border:0;padding:0;font-size:11px;cursor:pointer}
+.lnk:hover{text-decoration:underline}
+.pill.warn{background:#fdf0d5;color:#7a4b00}
+.pill.lock{background:#eef0f3;color:#3a4a60}
+.dtab{font-variant-numeric:tabular-nums}
+.gc.l{align-items:flex-start}
+.gc.n{align-items:flex-end}
+.ghint{font-size:11px;color:#4a5a70;padding:0 14px 8px}
+.chkrow{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted);padding-top:18px}
+@media (max-width:1100px){.cwrap{flex-direction:column}.ccol{width:auto;padding-top:0}.steps4,.cards3{grid-template-columns:1fr}}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 24px}
+.vgrid label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:var(--navy)}
+.vgrid .sel{font-size:12px;min-height:38px}
+.vgrid .help{font-size:11px;font-weight:400;color:#4a5a70}
+.warnbox{margin:0 24px 14px;padding:10px 14px;border:1px solid #7a4b00;background:#fff8e8;border-radius:6px;font-size:12px;line-height:17px;color:#4a3000}
+.okbox{margin:0 24px 14px;padding:10px 14px;border:1px solid #1f6b3a;background:#eef8f1;border-radius:6px;font-size:12px;line-height:17px;color:#14502a}
+.pill.prod{background:#dff3e6;color:#14502a}
+.pill.sup{background:#eef0f3;color:#3a4a60}
+table.mx{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:13px}
+table.mx th,table.mx td{text-align:left;padding:10px 14px;border-bottom:1px solid #eceef1;vertical-align:top;color:var(--muted);line-height:18px}
+table.mx th{color:var(--navy);font-size:12px;background:#f6f8fa}
+table.mx td b{color:var(--navy)}
+.runrow{display:flex;justify-content:flex-end;gap:10px;padding:0 24px 18px}
+.runrow .btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pill.stale{background:#fdf0d5;color:#7a4b00}
+.pill.cur{background:#dff3e6;color:#14502a}
+.radios{padding:4px 24px 14px;display:flex;flex-direction:column;gap:8px}
+.radios label{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:17px;color:var(--navy)}
+.radios .help{display:block;font-weight:400;color:#4a5a70}
+.wl{padding:0 24px 8px}
+.wl .r{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #eceef1;font-size:12px;color:var(--navy)}
+.wl .r:last-child{border-bottom:0}
+.wl .r .m{margin-left:auto;font-size:11px;color:#4a5a70}
+.pill.inv{background:#fbe3e0;color:#7a1a12}
+</style>
+</head>
+<body data-page="proc-reload">
+<nav class="pnav" id="pnav" aria-label="Prototype pages"></nav>
+<main>
+  <h1>Processing a project: Reloading positional data</h1>
+  <p class="sub">Positional data for an as-of date can be loaded again, for example when the source was wrong. Projects and what-ifs already run on the earlier load. This page is about what a reload should do to them.</p>
+
+  <h2>The question</h2>
+  <p class="h2sub">If positional data is reloaded, should every project tied to it be invalidated and need a re-run, along with all of its what-ifs?</p>
+  <div class="cards3">
+    <div class="c"><b>Results may be wrong</b>A project run on the earlier load reflects data that has since been replaced. Someone relying on its results should know.</div>
+    <div class="c"><b>But not every reload matters</b>A reload may change one account, or nothing a project uses. Invalidating everything every time could force needless re-runs.</div>
+    <div class="c"><b>History still matters</b>Results already reported, exported or signed off were correct for the data at that time. They should stay reproducible.</div>
+  </div>
+
+  <h2>Options</h2>
+  <table class="mx">
+    <tr><th>Option</th><th>What happens on reload</th><th>For</th><th>Against</th></tr>
+    <tr><td><b>A. Overwrite quietly</b></td><td>The new load replaces the old. Projects point at the new data without saying so.</td><td>Simple.</td><td>Results no longer match the data they were run on. Not traceable. Not recommended.</td></tr>
+    <tr><td><b>B. Invalidate</b></td><td>Every project on that as-of date is marked invalid and must be re-run, with its what-ifs.</td><td>Nothing stale can be used.</td><td>Forces re-runs even when the change does not affect a project. Hides results that were valid when reported.</td></tr>
+    <tr><td><b>C. Keep both, flag, let the user decide</b></td><td>The reload becomes a new version of the data set. Projects stay on the version they ran on and show "Newer data available".</td><td>History preserved. The user chooses when to re-run.</td><td>Stale results stay visible until someone acts.</td></tr>
+  </table>
+  <p class="h2sub" style="margin-top:8px">Concept: option C as the default, with a stronger flag for projects whose results have been exported or signed off. Whether some projects should be invalidated outright is an open question.</p>
+
+  <h2>Questions to settle</h2>
+  <ol class="qlist">
+    <li><b>Should a reload replace the earlier data or add a version?</b><span class="lean">Concept: add a version. The earlier load is kept and can still be viewed.</span></li>
+    <li><b>Should projects be invalidated by a reload?</b><span class="lean">Concept: not automatically. They are flagged "Newer data available" and stay readable.</span></li>
+    <li><b>Should a re-run be required?</b><span class="lean">Open: optional by default. Required for projects used for sign-off or regulatory reporting?</span></li>
+    <li><b>Should what-ifs follow the project?</b><span class="lean">Concept: yes, as in the what-if concept. The re-run asks whether to re-run them too.</span></li>
+    <li><b>Can we show what changed?</b> A summary of the differences between the two loads helps decide whether a re-run is needed.<span class="lean">Concept: yes, a change summary on the new version: records added, removed, balances changed.</span></li>
+    <li><b>Who is told?</b> The owner of each affected project, or everyone who can see it?<span class="lean">Open: needs a decision.</span></li>
+    <li><b>Who may reload?</b> Is reloading limited to a role, and does it need a reason?<span class="lean">Open: needs a decision.</span></li>
+    <li><b>Reloading after a result was exported or signed off.</b><span class="lean">Open: stronger warning at reload time, naming the affected projects?</span></li>
+  </ol>
+
+  <h2>The concept</h2>
+  <p class="h2sub">Screen 1 is a reloaded data set with its versions. Screen 2 is the Project library afterwards. Change the policy to see what happens to the projects.</p>
+  <div class="ctxbar">
+    <span class="lbl" id="ctxl">After a reload, projects are</span>
+    <div class="seg" role="group" aria-labelledby="ctxl" id="ctxseg">
+      <button type="button" data-c="flag" class="on" aria-pressed="true">Flagged (concept)</button>
+      <button type="button" data-c="inv" aria-pressed="false">Invalidated</button>
+    </div>
+  </div>
+
+  <h3 style="margin:18px 0 6px;font-size:15px;color:var(--navy)">Screen 1: Data set versions</h3>
+  <div class="cwrap"><div class="fscroll"><div id="s1"></div></div><div class="ccol" id="c1"></div></div>
+
+  <h3 style="margin:26px 0 6px;font-size:15px;color:var(--navy)">Screen 2: Project library after the reload</h3>
+  <div class="cwrap"><div class="fscroll"><div id="s2"></div></div><div class="ccol" id="c2"></div></div>
+
+  <h2>Rules in this concept</h2>
+  <div class="note rules">
+    <ul>
+      <li>A reload adds a new version of the data set. It never replaces or deletes the earlier version.</li>
+      <li>A project is tied to the version it ran on, and stays that way until it is re-run.</li>
+      <li>Projects on an earlier version are flagged, with a link to what changed and an action to re-run.</li>
+      <li>A re-run on the new version offers to re-run the what-ifs too.</li>
+    </ul>
+  </div>
+</main>
+<script src="nav.js"></script>
+<script>
+(function () {
+  var st = { c: 'flag' };
+  var aside = function (act) {
+    var it = function (l, on) { return '<div class="it' + (on ? ' act' : '') + '"><i></i>' + l + '</div>'; };
+    return '<div class="aside"><div class="logo"><svg width="46" height="28" viewBox="0 0 46 28" role="img" aria-label="Empyrean Solutions"><path d="M2 26V14M8 26V8M14 26V3M20 26V10M26 26V5M32 26V12M38 26V9M44 26V16" stroke="#fff" stroke-width="3.2" fill="none"></path></svg></div><div class="org">ILST</div>' +
+      '<div class="it"><i></i>Workspace</div><div class="asub">' + it('Projects', act === 'p') + it('Data sets', act === 'd') + it('Market data') + '</div>' +
+      '<div class="it"><i></i>Assumption Library</div><div class="it"><i></i>Governance</div><div class="user"><span class="av">EC</span>Eoin Cronin</div></div>';
+  };
+  var G = 'grid-template-columns:minmax(0,1.5fr) 100px 150px minmax(0,1.3fr)';
+  var cell = function (t, h) { return '<div class="gc l" role="' + (h ? 'columnheader' : 'cell') + '">' + t + '</div>'; };
+  function s1() {
+    var rows = [
+      ['Version 2', '2026-10-04 09:12', 'Reload by Eoin Cronin. Reason: source file corrected', '<span class="pill cur">Current</span>'],
+      ['Version 1', '2026-10-01 06:01', 'Daily load', '<span class="pill sup">Earlier version</span>']
+    ].map(function (r) { return '<div class="grow" role="row" style="' + G + '">' + r.map(function (c, i) { return cell(i === 0 ? '<b>' + c + '</b>' : c); }).join('') + '</div>'; }).join('');
+    return '<div class="aframe" style="min-height:0">' + aside('d') + '<div class="amain"><div class="crumb">Workspace / Data sets / <b>Q3 2026 snapshot</b></div>' +
+      '<div class="ahead"><div><h1>Data Set | Q3 2026 snapshot (as-of 2026-09-30)</h1><div class="d">Two versions of this data set have been loaded.</div></div></div>' +
+      '<div class="warnbox" style="margin:14px 24px 0"><b>Version 2 changes version 1.</b> 3 records changed, 1 added, 0 removed. Total balance moved by +$212.4M. <button type="button" class="lnk" style="font-size:12px">View changes &rsaquo;</button></div>' +
+      '<div class="card" style="margin-top:14px"><div class="gwrap"><div class="grid" role="table" style="min-width:700px"><div class="grow head" role="row" style="' + G + '">' + cell('Version', 1) + cell('Loaded', 1) + cell('Note', 1) + cell('Status', 1) + '</div>' + rows + '</div></div></div>' +
+      '<div class="ghint" style="padding:10px 24px">3 projects run on version 1. They are not changed by this reload.</div></div></div>';
+  }
+  function s2() {
+    var inv = st.c === 'inv';
+    var P = [
+      ['Q3 2026 Quarterly ILST', 'Signed off', 'v1', 2, 'sign'],
+      ['Daily ILST 2026-09-30', 'Exported', 'v1', 0, 'exp'],
+      ['Q3 board what-if review', 'Saved', 'v1', 3, 'save'],
+      ['Daily ILST 2026-10-01', 'Complete', 'v1 (as-of 2026-10-01)', 0, 'ok']
+    ];
+    var rows = P.map(function (p) {
+      var affected = p[4] !== 'ok';
+      var pill = !affected ? '<span class="pill cur">Data current</span>' : (inv ? '<span class="pill inv">Invalid: re-run required</span>' : '<span class="pill stale">Newer data available</span>');
+      var note = !affected ? 'Not affected by this reload' : (inv ? 'Results hidden until re-run' + (p[3] ? '. ' + p[3] + ' what-ifs also need re-run' : '') : 'Ran on data version 1. Results remain readable' + (p[4] === 'sign' ? '. Signed off: review before re-running' : ''));
+      var act = affected ? '<button type="button" class="lnk">Re-run on version 2 &rsaquo;</button>' : '';
+      return '<div class="grow" role="row" style="grid-template-columns:minmax(0,1.4fr) 100px 190px minmax(0,1.8fr) 130px"><div class="gc l" role="cell"><b>' + p[0] + '</b></div><div class="gc l" role="cell">' + p[1] + '</div><div class="gc l" role="cell">' + pill + '</div><div class="gc l" role="cell">' + note + '</div><div class="gc l" role="cell">' + act + '</div></div>';
+    }).join('');
+    return '<div class="aframe" style="min-height:0">' + aside('p') + '<div class="amain"><div class="crumb">Workspace / <b>Projects</b></div>' +
+      '<div class="ahead"><div><h1>Project Library | Projects</h1><div class="d">Projects and what-ifs. Status shows whether the data they ran on has been reloaded.</div></div></div>' +
+      '<div class="card" style="margin-top:14px"><div class="gwrap"><div class="grid" role="table" style="min-width:820px"><div class="grow head" role="row" style="grid-template-columns:minmax(0,1.4fr) 100px 190px minmax(0,1.8fr) 130px">' + cell('Project', 1) + cell('State', 1) + cell('Data status', 1) + cell('Note', 1) + cell('', 1) + '</div>' + rows + '</div></div></div></div></div>';
+  }
+  function c1() { return '<div class="cn"><b>A new version, not a replacement.</b>Version 1 is kept and can still be viewed.</div><div class="cn"><b>What changed.</b>A summary of the differences helps decide whether a re-run is worth it.</div>'; }
+  function c2() { return st.c === 'flag' ? '<div class="cn"><b>Flagged, not blocked.</b>Results stay readable and reproducible. The user decides when to re-run.</div><div class="cn"><b>Signed-off projects get a stronger note.</b>Open: should they be invalidated outright?</div>' : '<div class="cn"><b>Invalidated.</b>Nothing stale can be used, but results that were valid when reported are hidden, and projects the change does not touch are still forced to re-run.</div><div class="cn"><b>What-ifs follow.</b>Each affected project and its what-ifs need re-running.</div>'; }
+  function render() {
+    document.getElementById('s1').innerHTML = s1(); document.getElementById('s2').innerHTML = s2();
+    document.getElementById('c1').innerHTML = c1(); document.getElementById('c2').innerHTML = c2();
+    document.querySelectorAll('#ctxseg button').forEach(function (b) { var on = b.getAttribute('data-c') === st.c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  }
+  document.querySelectorAll('#ctxseg button').forEach(function (b) { b.onclick = function () { st.c = b.getAttribute('data-c'); render(); }; });
+  render();
+})();
+</script>
+</body>
+</html>
